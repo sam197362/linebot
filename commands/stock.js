@@ -5,6 +5,9 @@ import template from '../templates/stock.js'
 export default async (event) => {
   try {
     const stockCode = event.message.text.split(' ')[1]
+    console.log(stockCode)
+    console.log('Call API:','https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_AVG_ALL')
+
     const { data } = await axios.get(
       'https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_AVG_ALL',
     )
